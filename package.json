@@ -1,0 +1,17 @@
+{
+  "name": "hoard",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "bun run --filter @hoard/web dev",
+    "test": "bun test",
+    "typecheck": "bun run --filter '*' typecheck",
+    "seed": "bun run --filter @hoard/worker seed",
+    "index": "bun run --filter @hoard/worker index"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "~5.9.0"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+data/
+dist/
+.output/
+.vinxi/
+.nitro/
+.tanstack/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
