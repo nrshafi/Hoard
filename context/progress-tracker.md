@@ -2,11 +2,11 @@
 
 Update this file after every meaningful implementation change with the current date and time.
 
-Last updated: 2026-12-03 02:40 BST
+Last updated: 2026-12-03 02:50 BST
 
 ## Current Phase
 
-- MVP complete (plan phases 1 to 3 in code, without hardware or deployment). Work is on branch `feat/mvp`, not
+- MVP complete (plan phases 1 to 3 in code, without hardware or deployment). Work is committed on `feat/mvp`, not
   yet merged or pushed.
 
 ## Current Goal
@@ -115,6 +115,6 @@ queries were not recorded. Behaviour confirmed against installed code:
   `pendelton-letters` (private). Anchors `k3m9p2`, `m7q4x9`, `r2v8n5`.
 - The browser check added a line ("Good habits matter: …") and anchor `6ui1ea` to the sample data in `./data`
   (gitignored). `rm -rf data && bun run seed` resets it.
-- Skills moved from `.claude/skills/` to `.agents/skills/` (working tree change, not yet committed).
+- Skills live in `.agents/skills/` (moved from `.claude/skills/`); `CLAUDE.md` only imports `AGENTS.md`.
 - `@parcel/watcher`'s postinstall is blocked by Bun; its prebuilt Windows binary works, and the watcher falls back
   to `fs.watch` if it does not load.
