@@ -1,0 +1,27 @@
+{
+  "name": "@hoard/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun test",
+    "seed": "bun src/cli.ts seed",
+    "index": "bun src/cli.ts index",
+    "watch": "bun src/cli.ts watch",
+    "cli": "bun src/cli.ts"
+  },
+  "dependencies": {
+    "@hoard/auth": "workspace:*",
+    "@hoard/core": "workspace:*",
+    "@hoard/db": "workspace:*",
+    "@hoard/markdown": "workspace:*",
+    "@hoard/storage": "workspace:*",
+    "@parcel/watcher": "^2.6.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}
