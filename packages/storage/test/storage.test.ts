@@ -21,6 +21,17 @@ describe('getPaths', () => {
     expect(p.vault).toBe(join(resolve(dir), 'vault'));
     expect(p.db).toBe(join(resolve(dir), 'db', 'hoard.sqlite'));
   });
+  test('resolves a relative HOARD_DATA_DIR from the repo root, not the working directory', () => {
+    const repoRoot = getPaths({}).root.replace(/[\\/]data$/, '');
+    const previous = process.cwd();
+    process.chdir(dir); // scripts run from a package directory, e.g. apps/web
+    try {
+      const p = getPaths({ HOARD_DATA_DIR: './archive-data' });
+      expect(p.root).toBe(join(repoRoot, 'archive-data'));
+    } finally {
+      process.chdir(previous);
+    }
+  });
   test('defaults to <repoRoot>/data', () => {
     const p = getPaths({});
     expect(p.root.replace(/\\/g, '/').endsWith('/data')).toBe(true);

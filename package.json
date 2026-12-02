@@ -4,11 +4,16 @@
   "type": "module",
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "dev": "bun run --filter @hoard/web dev",
+    "dev": "bun run --env-file=.env --filter @hoard/web dev",
     "test": "bun test",
     "typecheck": "bun run --filter '*' typecheck",
-    "seed": "bun run --filter @hoard/worker seed",
-    "index": "bun run --filter @hoard/worker index"
+    "seed": "bun run --env-file=.env --filter @hoard/worker seed",
+    "index": "bun run --env-file=.env --filter @hoard/worker index",
+    "watch": "bun run --env-file=.env --filter @hoard/worker watch",
+    "cli": "bun run --env-file=.env --filter @hoard/worker cli",
+    "build": "bun run --env-file=.env --filter @hoard/web build",
+    "start": "bun run --env-file=.env --filter @hoard/web start",
+    "check:client": "bun run --filter @hoard/web check:client"
   },
   "devDependencies": {
     "@types/bun": "latest",

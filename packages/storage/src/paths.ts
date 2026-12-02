@@ -29,7 +29,9 @@ export function findRepoRoot(start: string = import.meta.dir): string {
 
 export function getPaths(env: Record<string, string | undefined> = process.env): HoardPaths {
   const configured = env.HOARD_DATA_DIR?.trim();
-  const root = configured ? resolve(configured) : join(findRepoRoot(), 'data');
+  // Relative paths resolve from the repo root: scripts run from different package directories (apps/web,
+  // apps/worker), so resolving from the working directory would give each one a different data dir.
+  const root = configured ? resolve(findRepoRoot(), configured) : join(findRepoRoot(), 'data');
   return {
     root,
     vault: join(root, 'vault'),
